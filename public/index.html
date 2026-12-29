@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ping Pong Rooms</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="lobby-page">
+  <main class="lobby-container">
+    <header class="lobby-header">
+      <div>
+        <p class="lobby-eyebrow">Retro Ping Pong</p>
+        <h1 class="lobby-title">Game Rooms</h1>
+      </div>
+      <div class="lobby-actions">
+        <a class="create-room-button" href="./game.html">Create Room</a>
+        <button class="create-room-button" id="refresh-rooms-button" type="button">Refresh Rooms</button>
+      </div>
+    </header>
+
+    <section class="room-list" aria-label="Available game rooms" id="room-list" aria-live="polite">
+      <p class="room-message">Loading rooms...</p>
+    </section>
+  </main>
+  <script src="./lobby.js" defer></script>
+</body>
+</html>

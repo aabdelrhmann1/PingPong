@@ -1,0 +1,5 @@
+1. Clients join a room by emitting `join-room`. The server assigns each socket the left or right paddle and starts the match when two players have joined.
+2. Clients emit `paddle-input` with a direction of `-1` (up), `0` (stop), or `1` (down) when W/S input changes. The server uses the socket's assigned side rather than trusting a side sent by the client.
+3. The server runs each room's game at about 60 updates per second. It moves both paddles, calls `advanceBall` from `game/ball.ts`, handles collisions, and updates scores. The first player to 5 points wins.
+4. The server broadcasts `game-state` to the room with both paddle positions, the ball, scores, and winner state.
+5. Clients render the received state; they do not simulate the ball or decide who scored. A player can request a rematch with `restart-game`. When a player leaves or disconnects, the server stops the match and notifies the opponent.
